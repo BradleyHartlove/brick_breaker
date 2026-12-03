@@ -36,11 +36,16 @@
   const STATE = { MENU: 'menu', SERVING: 'serving', PLAYING: 'playing', PAUSED: 'paused', LEVEL_CLEAR: 'level_clear', GAME_OVER: 'game_over', WIN: 'win' };
 
   const BEST_KEY = 'brick-breaker-best';
+  // localStorage can throw (sandboxed iframes, private mode) — never let it kill the game.
+  const storage = {
+    get() { try { return localStorage.getItem(BEST_KEY); } catch { return null; } },
+    set(v) { try { localStorage.setItem(BEST_KEY, String(v)); } catch { /* ignore */ } },
+  };
 
   // ---------- State ----------
   let state = STATE.MENU;
   let score = 0;
-  let best = Number(localStorage.getItem(BEST_KEY) || 0);
+  let best = Number(storage.get() || 0);
   let lives = START_LIVES;
   let level = 1;
   let muted = false;
@@ -174,7 +179,7 @@
 
   function gameOver() {
     state = STATE.GAME_OVER;
-    if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+    if (score > best) { best = score; storage.set(best); }
     updateHud();
     showOverlay('GAME OVER', `Final score: ${score}. Best: ${best}.`, 'PLAY AGAIN');
     sfx.gameOver();
@@ -182,7 +187,7 @@
 
   function winGame() {
     state = STATE.WIN;
-    if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+    if (score > best) { best = score; storage.set(best); }
     updateHud();
     showOverlay('YOU WIN!', `All ${MAX_LEVEL} levels cleared. Final score: ${score}. Best: ${best}.`, 'PLAY AGAIN');
     sfx.win();
@@ -300,7 +305,7 @@
       // Level clear?
       if (bricks.length > 0 && bricks.every(b => !b.alive)) {
         score += 250 * level;
-        if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+        if (score > best) { best = score; storage.set(best); }
         updateHud();
         sfx.levelClear();
         state = STATE.LEVEL_CLEAR;
