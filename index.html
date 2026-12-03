@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brick Breaker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="cabinet">
+    <h1 class="title">BRICK <span>BREAKER</span></h1>
+
+    <div class="hud" aria-hidden="true">
+      <div class="hud-item"><label>SCORE</label><output id="hud-score">0</output></div>
+      <div class="hud-item"><label>LEVEL</label><output id="hud-level">1</output></div>
+      <div class="hud-item"><label>LIVES</label><output id="hud-lives">3</output></div>
+      <div class="hud-item"><label>BEST</label><output id="hud-best">0</output></div>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="800" height="600" role="application"
+              aria-label="Brick Breaker game canvas"></canvas>
+
+      <div id="overlay" class="overlay">
+        <h2 id="overlay-title">BRICK BREAKER</h2>
+        <p id="overlay-text">Break every brick. Don't let the ball fall.</p>
+        <ul class="controls">
+          <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> — move paddle</li>
+          <li><kbd>Mouse</kbd> — move paddle</li>
+          <li><kbd>Space</kbd> — launch ball / pause</li>
+          <li><kbd>P</kbd> — pause &nbsp;·&nbsp; <kbd>R</kbd> — restart &nbsp;·&nbsp; <kbd>M</kbd> — mute</li>
+        </ul>
+        <button id="start-btn" class="btn">START GAME</button>
+      </div>
+    </div>
+
+    <p class="foot">Classic arcade brick breaker · runs entirely in your browser</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
